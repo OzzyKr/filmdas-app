@@ -11,7 +11,10 @@ export const users = pgTable('users', {
   hasPP: boolean('has_pp').notNull().default(false),
   energy: integer('energy').notNull().default(10),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
-  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true })
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
 });
 
 export type User = typeof users.$inferSelect;

@@ -6,10 +6,10 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { eq } from 'drizzle-orm';
-import { Request } from 'express';
 import { DB, type Db } from '../../db/db.module';
 import { users } from '../../db/schema';
 import { SessionService } from './session.service';
+import type { AuthedRequest } from './types';
 
 const BEARER_PREFIX = 'Bearer ';
 
@@ -21,7 +21,7 @@ export class AuthGuard implements CanActivate {
   ) {}
 
   async canActivate(ctx: ExecutionContext): Promise<boolean> {
-    const req = ctx.switchToHttp().getRequest<Request>();
+    const req = ctx.switchToHttp().getRequest<AuthedRequest>();
     const header = req.headers.authorization;
     if (!header || !header.startsWith(BEARER_PREFIX)) {
       throw new UnauthorizedException();
@@ -35,10 +35,8 @@ export class AuthGuard implements CanActivate {
     const [user] = await this.db.select().from(users).where(eq(users.id, session.userId)).limit(1);
     if (!user) throw new UnauthorizedException();
 
-    (req as unknown as { user: typeof user; session: { token: string; userId: string } }).user =
-      user;
-    (req as unknown as { user: typeof user; session: { token: string; userId: string } }).session =
-      { token, userId: user.id };
+    req.user = user;
+    req.session = { token, userId: user.id };
 
     return true;
   }

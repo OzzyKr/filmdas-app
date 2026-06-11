@@ -8,6 +8,7 @@ import {
 } from 'react';
 
 import { setAuthToken, setUnauthorizedHandler } from '@/api/client';
+import { ApiError } from '@/api/errors';
 import type { PublicUser, SignupRequest } from '@/contract/api-contract';
 import { authService } from '@/services/authService';
 
@@ -59,8 +60,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const me = await authService.me();
         setUser(me);
         setStatus('authenticated');
-      } catch {
-        await clearSession();
+      } catch (err) {
+        // only a real 401 invalidates the token; offline keeps it for next launch
+        if (err instanceof ApiError && err.status === 401) {
+          await clearSession();
+        } else {
+          setStatus('unauthenticated');
+        }
       }
     })();
   }, [clearSession]);

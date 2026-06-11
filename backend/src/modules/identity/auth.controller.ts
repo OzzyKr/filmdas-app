@@ -16,6 +16,7 @@ export class AuthController {
 
   @Post('signup')
   @HttpCode(201)
+  @UseGuards(ThrottlerGuard)
   signup(@Body(new ZodValidationPipe(signupSchema)) dto: SignupDto) {
     return this.auth.signup(dto);
   }

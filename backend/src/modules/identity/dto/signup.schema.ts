@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const signupSchema = z.object({
-  email: z.string().trim().toLowerCase().pipe(z.string().email().max(254)),
+  email: z.string().trim().toLowerCase().pipe(z.email().max(254)),
   password: z
     .string()
     .min(8, 'Password must be at least 8 characters')

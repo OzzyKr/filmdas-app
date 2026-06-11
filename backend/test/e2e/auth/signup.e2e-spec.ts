@@ -79,6 +79,21 @@ describe('POST /auth/signup', () => {
     expect(second.status).toBe(409);
   });
 
+  it('returns 429 after 5 signups from the same IP', async () => {
+    const ip = '10.20.30.40';
+    const codes: number[] = [];
+    for (let i = 0; i < 6; i++) {
+      const res = await testApp
+        .http()
+        .post('/auth/signup')
+        .set('X-Forwarded-For', ip)
+        .send({ email: `user${i}@example.com`, password: 'Passw0rd', name: 'A' });
+      codes.push(res.status);
+    }
+    expect(codes.slice(0, 5).every((c) => c === 201)).toBe(true);
+    expect(codes[5]).toBe(429);
+  });
+
   it('normalizes email (trim + lowercase) before storing', async () => {
     await testApp
       .http()

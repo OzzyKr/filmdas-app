@@ -76,6 +76,10 @@ export function MatchingScreen() {
         setPartner(matched);
         spend();
         router.replace('/chat');
+      })
+      .catch(() => {
+        // real matchmaking can fail (timeout, disconnect) — bail back home
+        if (!done) router.back();
       });
 
     return () => {

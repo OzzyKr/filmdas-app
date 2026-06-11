@@ -46,7 +46,8 @@ export async function apiRequest<T>(
     throw new NetworkError();
   }
 
-  if (res.status === 401) {
+  // a 401 on login just means wrong credentials — don't nuke the session
+  if (res.status === 401 && auth) {
     unauthorizedHandler?.();
   }
 

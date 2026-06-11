@@ -17,7 +17,7 @@ import type { Movie } from '@/services/types';
 import { useChipsStore } from '@/state/useChipsStore';
 import { useEnergyStore } from '@/state/useEnergyStore';
 import { colors } from '@/theme/tokens';
-import { fonts, type } from '@/theme/typography';
+import { fonts, textStyles } from '@/theme/typography';
 
 export function HomeScreen() {
   const router = useRouter();
@@ -158,7 +158,7 @@ export function HomeScreen() {
         </PrimaryButton>
         {!canGo && energy <= 0 ? (
           <Text style={styles.energyNote}>
-            no energy left — refills at midnight
+            no energy left for today
           </Text>
         ) : null}
       </View>
@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
     gap: 18,
   },
   headline: {
-    ...type.h1,
+    ...textStyles.h1,
     textAlign: 'center',
   },
   inputBox: {

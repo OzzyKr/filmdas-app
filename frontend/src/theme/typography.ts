@@ -13,7 +13,7 @@ export const fonts = {
 
 // Named text presets distilled from frontend/design-prototype/screens.jsx.
 // RN lineHeight is absolute px (the prototype's CSS multipliers are resolved here).
-export const type = {
+export const textStyles = {
   // "What did you watch lately?" / "What people are watching"
   h1: {
     fontFamily: fonts.medium,
@@ -70,4 +70,4 @@ export const type = {
   },
 } satisfies Record<string, TextStyle>;
 
-export type TypePreset = keyof typeof type;
+export type TypePreset = keyof typeof textStyles;

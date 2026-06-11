@@ -135,8 +135,10 @@ export function SignupScreen() {
             style={styles.switch}
             onPress={() => router.replace('/login')}
           >
-            <Text style={styles.switchMute}>already have an account? </Text>
-            <Text style={styles.switchLink}>log in</Text>
+            <Text style={styles.switchMute}>
+              already have an account?{' '}
+              <Text style={styles.switchLink}>log in</Text>
+            </Text>
           </Pressable>
         </ScrollView>
       </KeyboardAvoidingView>

@@ -41,7 +41,11 @@ export function PrimaryButton({
         <ActivityIndicator color={colors.mute} />
       ) : (
         (children ?? (
-          <Text style={[styles.label, inactive && styles.labelInactive]}>
+          <Text
+            style={[styles.label, inactive && styles.labelInactive]}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+          >
             {label}
           </Text>
         ))

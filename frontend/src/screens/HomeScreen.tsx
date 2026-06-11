@@ -145,6 +145,8 @@ export function HomeScreen() {
               styles.discuss,
               { color: canGo ? colors.white : colors.mute },
             ]}
+            numberOfLines={1}
+            adjustsFontSizeToFit
           >
             DISCUSS
             <Text

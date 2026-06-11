@@ -116,8 +116,10 @@ export function LoginScreen() {
             style={styles.switch}
             onPress={() => router.replace('/signup')}
           >
-            <Text style={styles.switchMute}>new here? </Text>
-            <Text style={styles.switchLink}>create an account</Text>
+            {/* one nested Text — sibling Texts in a row get clipped on Android */}
+            <Text style={styles.switchMute}>
+              new here? <Text style={styles.switchLink}>create an account</Text>
+            </Text>
           </Pressable>
         </ScrollView>
       </KeyboardAvoidingView>

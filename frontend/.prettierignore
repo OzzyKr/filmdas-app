@@ -1,0 +1,5 @@
+node_modules/
+.expo/
+dist/
+design-prototype/
+src/contract/api-contract.ts
